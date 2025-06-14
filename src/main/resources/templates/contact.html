@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<div th:replace="~{layout/base::layout(~{::section}, ~{::title})}">
+
+    <th:block th:fragment="title">
+        Contact - Smart Contact Manager
+    </th:block>
+
+    <th:block th:fragment="section">
+        <section class="bg-white dark:bg-gray-900 py-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Welcome (if authenticated) -->
+                <div th:if="${loggedInUser}" class="mb-4 text-sm text-gray-600 dark:text-gray-400">
+                    Logged in as: <span th:text="${loggedInUser.name}" class="text-blue-600 font-medium"></span>
+                </div>
+
+                <!-- Heading -->
+                <div class="text-center mb-8">
+                    <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Get in Touch</h1>
+                    <p class="mt-2 text-gray-600 dark:text-gray-300">
+                        We'd love to hear from you. Send us a message and we'll get back shortly!
+                    </p>
+                </div>
+
+                <!-- Contact Form -->
+                <form action="#" class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg shadow-md space-y-4">
+
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Your Name</label>
+                        <input type="text" id="name" name="name" required
+                               class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white" />
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Your Email</label>
+                        <input type="email" id="email" name="email" required
+                               class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white" />
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Message</label>
+                        <textarea id="message" name="message" rows="5" required
+                                  class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white"></textarea>
+                    </div>
+
+                    <div class="text-right">
+                        <button type="submit"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-md shadow">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Optional Contact Info -->
+                <div class="mt-10 text-center text-gray-600 dark:text-gray-400 text-sm">
+                    <p>Email: chanchaljaincj544@gmail.com</p>
+                    <p>Phone: 7339926433</p>
+                    <p>Address: Kota,Rajasthan, India</p>
+                </div>
+            </div>
+        </section>
+    </th:block>
+
+</div>
+</html>

@@ -1,0 +1,126 @@
+<div th:replace="~{layout/user::layout(~{::section},~{::title})}">
+    <title>
+        Contact - Smart Contact Manager
+    </title>
+   <section th:object="${loggedInUser}" class="md:pl-65">
+        <div class="grid grid-cols-1 p-3 lg:grid-cols-4">
+
+        <div class="lg:col-span-1">
+        </div>
+
+
+        <div class="lg:col-span-2 w-full p-4 bg-white border border-gray-200 rounded-lg shadow-sm sm:p-6 md:p-8 dark:bg-gray-800 dark:border-gray-700">
+            <div th:replace="~{message::messageBox}"></div>
+
+            <form class="space-y-3" th:action="@{'/user/contacts/add'}" method="post" 
+            th:object="${contactForm}"
+            enctype="multipart/form-data"
+            novalidate>
+                <h5 class="text-xl font-medium text-gray-900 dark:text-white text-center">Add Contact </h5>
+                 <div>
+                    <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Name</label>
+                    <input th:field="*{name}" type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white" placeholder="" required />
+                    <p th:if="${#fields.hasErrors('name')}"
+                    th:errors="*{name}"
+                    class="mt-2 text-sm text-red-600 dark:text-red-500"></p>
+
+                </div>
+    
+                <div>
+                    <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email</label>
+                    <input th:field="*{email}" type="email" name="email" id="email" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white" placeholder="name@company.com" required />
+                    <p th:if="${#fields.hasErrors('email')}"
+                    th:errors="*{email}"
+                    class="mt-2 text-sm text-red-600 dark:text-red-500"></p>
+                </div>
+
+                <div>
+                    <label for="phone" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Contact No</label>
+                    <input th:field="*{phone}" type="number" name="phone" id="phone" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white" placeholder="" required />
+                    <p th:if="${#fields.hasErrors('phone')}"
+                    th:errors="*{phone}"
+                    class="mt-2 text-sm text-red-600 dark:text-red-500"></p>
+                </div>
+
+                <div>
+                    <label for="address" class="block mb-1 text-sm font-medium text-gray-900 dark:text-white">Address</label>
+                
+                    <textarea th:field="*{address}" name="address" id="address" rows="2"  class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder=""
+                    ></textarea>
+                    <p th:if="${#fields.hasErrors('address')}"
+                    th:errors="*{address}"
+                    class="mt-2 text-sm text-red-600 dark:text-red-500"></p>
+                
+                </div>
+
+                <div>
+                    <label for="description" class="block mb-1 text-sm font-medium text-gray-900 dark:text-white">Description</label>
+                
+                    <textarea th:field="*{description}" name="description" id="description" rows="3"  class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder=""
+                    ></textarea>
+                
+                </div>
+                    
+                <div>
+                    <label for="picture" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Contact image
+                    </label>
+
+                    <input
+                    id="inputPicture"
+                    type="file"
+                    th:field="*{picture}"
+                    class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer 
+                    file:cursor-pointer bg-gray-50 focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-gray-800 file:text-white hover:file:bg-gray-600 
+                    dark:file:bg-gray-600 dark:hover:file:bg-gray-500  dark:text-gray-400 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
+                    />
+
+                    
+                    <img class="h-auto max-w-xs max-h-52 hidden" src="" alt="image description" id="preview_image">
+
+<!-- 
+                    <p id="user_avatar_help" class="mt-1 text-sm text-gray-500 dark:text-gray-300">
+                    A profile picture is useful to confirm you are logged into your account.
+                    </p> -->
+
+                </div>
+                    
+                <div class="grid md:grid-cols-2 md:gap-6">
+                    <div class="relative z-0 w-full mb-5 group">
+                      <label for="website" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Website</label>
+                    <input th:field="*{website}" type="link" name="website" id="website" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white" placeholder="" required />
+                    </div>
+                   <div class="relative z-0 w-full mb-5 group">
+                      <label for="linkedin" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Linkedin</label>
+                    <input th:field="*{linkedin}" type="link" name="linkedin" id="linkedin" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white" placeholder="" required />
+                    </div>
+                </div>
+
+                <div class="flex items-start">
+                    <div class="flex items-center h-5">
+                        <input th:field="*{favourite}" id="favourite" type="checkbox" value="" class="w-4 h-4 border border-gray-300 rounded-sm bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800" />
+                    </div>
+                    <label for="favourite" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Is this contact is your favourite?</label>
+                </div>
+            <div class="text-center">
+                <button type="submit" class="text-white bg-gray-900 hover:bg-gray-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-600 dark:hover:bg-gray-500 dark:focus:ring-gray-800 cursor-pointer">Add Contact</button>
+                <button type="reset" class="text-white bg-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-blue-800 cursor-pointer">Reset</button>
+            </div>
+
+                
+                
+                <!-- <button type="reset" class="w-full text-white bg-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800">Reset</button> -->
+
+
+            </form>
+        </div>
+        
+        <div class="lg:col-span-1">
+        </div>
+
+        </div>
+
+
+    </section>
+
+</div>

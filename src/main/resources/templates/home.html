@@ -1,0 +1,30 @@
+<div th:replace="~{layout/base::layout(~{::section},~{::title})}">
+    <title>
+        Home - Smart Contact Manager
+    </title>
+     <!-- Hero Section -->
+    <section class="px-6 py-12 text-center">
+        <h2 class="text-4xl font-extrabold mb-4">Manage your contacts smartly and securely</h2>
+        <p class="mb-6 max-w-xl mx-auto text-gray-600 dark:text-gray-300">Smart Contact Manager helps you store, search, and manage your personal or professional contacts with ease.</p>
+        <a th:href="@{'/signup'}" class="inline-block px-6 py-3 bg-gray-600 text-white text-lg rounded-lg hover:bg-gray-700">Get Started</a>
+    </section>
+
+    <!-- Features Section -->
+    <section class="px-6 py-10 bg-white dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto grid gap-8 md:grid-cols-3">
+        <div class="p-6 bg-gray-100 dark:bg-gray-700 rounded-lg shadow">
+            <h3 class="text-xl font-semibold mb-2">Easy Search</h3>
+            <p class="text-sm">Find your contacts quickly with powerful search filters and a smooth interface.</p>
+        </div>
+        <div class="p-6 bg-gray-100 dark:bg-gray-700 rounded-lg shadow">
+            <h3 class="text-xl font-semibold mb-2">Secure Data</h3>
+            <p class="text-sm">Your data is encrypted and access-controlled to ensure privacy and safety.</p>
+        </div>
+        <div class="p-6 bg-gray-100 dark:bg-gray-700 rounded-lg shadow">
+            <h3 class="text-xl font-semibold mb-2">Export</h3>
+            <p class="text-sm">Easily back up or migrate your contacts with one-click export options.</p>
+        </div>
+        </div>
+    </section>
+
+</div>

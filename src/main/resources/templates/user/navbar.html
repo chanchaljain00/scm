@@ -1,0 +1,85 @@
+<nav data-th-fragment="nav" class="bg-white dark:bg-gray-900 fixed w-full z-20 top-0 start-0 border-b border-gray-200 dark:border-gray-600">
+  <div class="max-w-screen-xl mx-auto flex flex-wrap items-center justify-between p-4">
+
+    <!-- Sidebar Toggle (Mobile) -->
+    <button data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar" aria-controls="logo-sidebar"
+      type="button"
+      class="inline-flex items-center p-2 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
+      <span class="sr-only">Open sidebar</span>
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"
+          clip-rule="evenodd"></path>
+      </svg>
+    </button>
+
+    <!-- Brand -->
+    <a th:href="@{/}" class="flex items-center space-x-3">
+      <svg width="200" height="40" viewBox="0 0 280 50" xmlns="http://www.w3.org/2000/svg" fill="none" font-family="Nunito, sans-serif">
+     
+      <rect width="280" height="50" fill="transparent"/>
+      <g transform="translate(0, 5)">
+        <!-- Contact card with smiley -->
+        <rect x="0" y="0" width="40" height="40" rx="6" fill="#5DC8C1"/>
+        <circle cx="20" cy="14" r="7" fill="#A0E3DB"/>
+        <path d="M13,22 Q20,28 27,22" stroke="#A0E3DB" stroke-width="2" fill="none"/>
+        <!-- Speech bubble tail -->
+        <path d="M10,40 L20,40 L15,47 Z" fill="#379392"/>
+      </g>
+      <!-- Text with conditional color -->
+      <text x="50" y="32" font-size="18" fill="#000000" id="logo-text" font-weight="bold">Smart Contact Manager</text>
+    </svg>
+    </a>
+
+    <!-- User & Actions (Right Section) -->
+    <div class="flex items-center space-x-3 md:order-2">
+    
+      <a th:href="@{/user/profile}" class="hidden md:flex  bg-green-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-green-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+        <span class="text-white" th:text="${loggedInUser.name}"></span>
+      </a>
+      <!-- <a th:href="@{/logout}" class="hidden md:flex  bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+        Logout
+      </a> -->
+     <button id="theme_change_button" class="bg-gray-400 cursor-pointer  px-3 py-4 rounded-lg dark:bg-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-800">
+          <i class="fa-solid fa-moon fa-flip-horizontal fa-lg"></i>
+     </button> 
+
+      <!-- Mobile Menu Toggle -->
+      <button data-collapse-toggle="navbar-sticky" type="button"
+        class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+        aria-controls="navbar-sticky" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 17 14">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+      
+      <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
+        <li>
+          <a th:href="@{/}"
+            th:classappend="${currentPath == '/' ? 'text-blue-700 dark:text-blue-500 font-bold' : 'text-gray-900 dark:text-white'}"
+            class="block py-2 px-3 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:hover:bg-gray-700 dark:hover:text-white">
+            Home
+          </a>
+        </li>
+        <li>
+          <a th:href="@{/about}"
+            th:classappend="${currentPath =='/about' ? 'text-blue-700 dark:text-blue-500 font-bold' : 'text-gray-900 dark:text-white'}"
+            class="block py-2 px-3 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:hover:bg-gray-700 dark:hover:text-white">
+            About
+          </a>
+        </li>
+        <li>
+          <a th:href="@{/contact}"
+            th:classappend="${currentPath=='/contact' ? 'text-blue-700 dark:text-blue-500 font-bold' : 'text-gray-900 dark:text-white'}"
+            class="block py-2 px-3 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:hover:bg-gray-700 dark:hover:text-white">
+            Contact
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
